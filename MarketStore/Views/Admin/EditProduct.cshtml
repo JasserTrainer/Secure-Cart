@@ -1,0 +1,65 @@
+﻿@model Tuple<List<SecureCart.Models.Category>,SecureCart.Models.Products>;
+@{
+    Layout = "_LayoutAdmin";
+}
+<h1>Pay New Products</h1>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="EditProduct" method="post" enctype="multipart/form-data">
+
+            <input name="id" value="@Model.Item2.ProductsId" id="" type="text" class="form-control" hidden/>
+            
+            <div class="form-outline mb-4">
+                <input type="file" accept="images/*" name="Image" class="form-control form-control-lg" required />
+                <label class="form-label">Product Image</label>
+            </div>
+            
+            <div class="form-group">
+                <label for="title" class="control-label">Title</label>
+                <input name="title" value="@Model.Item2.Title" id=" " type="text" class="form-control" />
+
+            </div>
+            <div class="form-group">
+                <label for="dsc" class="control-label">Description</label>
+                <input name="dsc" value="@Model.Item2.Description"  id="" type="text" class="form-control" />
+
+            </div>
+            <div class="form-group">
+                <label for="userText" class="control-label">Quantity</label>
+                <input name="quan" id="" value="@Model.Item2.Quantity"  type="text" class="form-control" />
+
+            </div>
+            <div class="form-group">
+                <label for="userText" class="control-label">Price</label>
+                <input name="price" id="" value="@Model.Item2.Price" type="text" class="form-control" />
+
+            </div>
+
+            <div class="form-group">
+                <label for="userText" class="control-label">Provided Company</label>
+                <input name="provider" id="" value="@Model.Item2.ProvidedCompany" type="text" class="form-control" />
+
+            </div>
+
+
+            <div class="form-group">
+                <label>Category</label>
+                <select class="form-control select2" name=categoryId>
+                    @foreach (var item in Model.Item1)
+                    {
+                        <option value="@item.CategoryId">@item.Name</option>
+                    }
+                </select>
+            </div>            <br />
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
